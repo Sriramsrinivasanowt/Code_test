@@ -1,0 +1,56 @@
+:root{
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --text:#0f172a;
+}
+
+body.dark{
+  --bg:#0b1220;
+  --card:#0f1724;
+  --muted:#94a3b8;
+  --accent:#60a5fa;
+  --text:#e6eef8;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:220px;background:var(--card);padding:20px;border-right:1px solid rgba(0,0,0,0.06);
+}
+.sidebar .brand{font-weight:700;margin-bottom:16px}
+.sidebar nav{display:flex;flex-direction:column;gap:8px}
+.sidebar a{color:var(--muted);text-decoration:none;padding:8px;border-radius:6px}
+.sidebar a.active{background:linear-gradient(90deg,rgba(37,99,235,0.06),transparent);color:var(--accent)}
+.sidebar-footer{margin-top:20px;display:flex;gap:8px;flex-direction:column}
+.sidebar button{padding:8px;border-radius:6px;border:1px solid rgba(0,0,0,0.06);background:transparent;cursor:pointer}
+
+.main{flex:1;padding:20px;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.controls{display:flex;gap:8px;align-items:center}
+select,button{padding:8px;border-radius:6px;border:1px solid rgba(0,0,0,0.08);background:var(--card);color:var(--text);cursor:pointer}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.card-title{font-size:13px;color:var(--muted)}
+.card-value{font-size:20px;font-weight:700;margin-top:8px}
+
+.panel{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.panel-left,.panel-right{background:var(--card);padding:16px;border-radius:10px}
+.panel-left h2,.panel-right h2{margin-top:0}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:8px;text-align:left;border-bottom:1px solid rgba(0,0,0,0.04)}
+
+.footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+@media (max-width:900px){
+  .sidebar{display:none}
+  .panel{grid-template-columns:1fr}
+}

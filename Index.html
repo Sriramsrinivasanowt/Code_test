@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Test Sample Dashboard</title>
+	<link rel="stylesheet" href="styles.css" />
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+	<div class="app">
+		<aside class="sidebar" id="sidebar">
+			<div class="brand">Sample Dashboard</div>
+			<nav>
+				<a href="#" class="active">Overview</a>
+				<a href="#">Reports</a>
+				<a href="#">Analytics</a>
+				<a href="#">Settings</a>
+			</nav>
+			<div class="sidebar-footer">
+				<button id="toggleTheme">Toggle Dark</button>
+				<button id="toggleSidebar">Toggle Sidebar</button>
+			</div>
+		</aside>
+
+		<main class="main">
+			<header class="topbar">
+				<h1>Overview</h1>
+				<div class="controls">
+					<select id="rangeSelect">
+						<option value="7">Last 7 days</option>
+						<option value="30" selected>Last 30 days</option>
+						<option value="90">Last 90 days</option>
+					</select>
+					<button id="refreshBtn">Refresh Data</button>
+				</div>
+			</header>
+
+			<section class="cards">
+				<div class="card">
+					<div class="card-title">Users</div>
+					<div class="card-value" id="usersVal">—</div>
+				</div>
+				<div class="card">
+					<div class="card-title">Sessions</div>
+					<div class="card-value" id="sessionsVal">—</div>
+				</div>
+				<div class="card">
+					<div class="card-title">Conversion</div>
+					<div class="card-value" id="conversionVal">—</div>
+				</div>
+				<div class="card">
+					<div class="card-title">Revenue</div>
+					<div class="card-value" id="revenueVal">—</div>
+				</div>
+			</section>
+
+			<section class="panel">
+				<div class="panel-left">
+					<h2>Traffic</h2>
+					<canvas id="trafficChart" height="140"></canvas>
+				</div>
+				<div class="panel-right">
+					<h2>Top Pages</h2>
+					<table class="table" id="pagesTable">
+						<thead>
+							<tr><th>Page</th><th>Views</th><th>Bounce</th></tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</section>
+
+			<footer class="footer">Sample dashboard • static demo</footer>
+		</main>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
